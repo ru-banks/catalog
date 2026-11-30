@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-27T09:50:13.184Z",
+  "generatedAt": "2026-11-30T13:03:28.855Z",
   "banks": [
     {
       "id": "tbank",
@@ -8,7 +8,7 @@
       "shortName": "Т-Банк",
       "color": "#FFDD2D",
       "status": "beta",
-      "statusNote": "Счета, карты, история и кэшбэк.",
+      "statusNote": "Parity на записанных ответах и фейковом SSO; живой вход через спеку не проверялся.",
       "capabilities": [
         "accounts",
         "cards",
@@ -23,7 +23,7 @@
         "version": "1.0.3",
         "minEngine": "0.3.5",
         "url": "specs/tbank-1.0.3.ubx",
-        "sha256": "a0b807ef9730c2a5c9f13b05a7e051e138bd9fc74dc628dd3d879e5240b4b87e",
+        "sha256": "1278daf6d31ec99fd906962019a165b55a9e7254883a249adbe0401b8aff451c",
         "size": 55899,
         "keyId": "spec-2026-11"
       }
@@ -34,7 +34,7 @@
       "shortName": "ВТБ",
       "color": "#0057FF",
       "status": "beta",
-      "statusNote": "Счета, карты, история и кэшбэк. Вход по СМС, сессия продлевается автоматически.",
+      "statusNote": "Мобильный вход и две цепочки продления (прогрев сессии + ежедневный вход кодом доступа) проверены живым аккаунтом.",
       "capabilities": [
         "accounts",
         "cards",
@@ -49,7 +49,7 @@
         "version": "2.1.0",
         "minEngine": "0.3.15",
         "url": "specs/vtb-2.1.0.ubx",
-        "sha256": "95aecd92105c8593d7d954b9168e30cce35579d789997bfe1281362b6b70d6b4",
+        "sha256": "5c60cbf2462a4c914e2efe17a042dfeae4ac64870c5dd1af50076526e003e4d9",
         "size": 38255,
         "keyId": "spec-2026-11"
       }
@@ -60,7 +60,7 @@
       "shortName": "Альфа",
       "color": "#EF3124",
       "status": "beta",
-      "statusNote": "Счета, карты, история, кэшбэк и его история. Вход через страницу банка.",
+      "statusNote": "Вход через страницу банка; чтение — через плоский бизнес-API.",
       "capabilities": [
         "accounts",
         "cards",
@@ -73,11 +73,11 @@
         "sha256": "e53214db35215a081e1a1003cec48f6163c9fd1fde7191f90c198bf1f9796df0"
       },
       "spec": {
-        "version": "1.2.2",
-        "minEngine": "0.3.18",
-        "url": "specs/alfa-1.2.2.ubx",
-        "sha256": "68979d71df7bd0d379118d9f96248b289154514ae11bda965126e993cf02f1fe",
-        "size": 28748,
+        "version": "1.3.0",
+        "minEngine": "0.4.0",
+        "url": "specs/alfa-1.3.0.ubx",
+        "sha256": "6431e1fcae9f1a673bd7d9ce1b231e40301b750469cb5cbc59431bb1b1a4b133",
+        "size": 30451,
         "keyId": "spec-2026-11"
       }
     },
@@ -87,7 +87,7 @@
       "shortName": "МТС",
       "color": "#E30611",
       "status": "beta",
-      "statusNote": "Счета, карты, история и кэшбэк банка «МТС Деньги». МТС Банк не поддерживается. Вход через MTS ID, сессия продлевается автоматически.",
+      "statusNote": "Вход через страницу MTS ID (mobile-клиент, PKCE), refresh-токен продлевает сессию без человека; счета, карты и операции читаются живой сессией. Премиум-категории привязаны к премиальным картам, история месяца помечается, когда банк не хранит архив.",
       "capabilities": [
         "accounts",
         "cards",
@@ -99,11 +99,11 @@
         "sha256": "aff4fa57e32b72126a9ac626219f2e76822b9074e3f647b333ec2f7d278b416b"
       },
       "spec": {
-        "version": "2.0.2",
-        "minEngine": "0.3.1",
-        "url": "specs/mts-2.0.2.ubx",
-        "sha256": "1ea86d0c70b99fb2666896be79e0393544017b73a2c9d0c34614647283fff3ba",
-        "size": 17846,
+        "version": "2.3.0",
+        "minEngine": "0.4.0",
+        "url": "specs/mts-2.3.0.ubx",
+        "sha256": "50c05050fe71b1cb36da84372a3a0c03f4416372cc8871eda3c30daa33d9d05e",
+        "size": 29397,
         "keyId": "spec-2026-11"
       }
     },
@@ -113,7 +113,7 @@
       "shortName": "ОТП",
       "color": "#0A9B4B",
       "status": "beta",
-      "statusNote": "Счета, карты и история. Вход по СМС; первый вход с нового устройства требует подтверждения личности.",
+      "statusNote": "Вход по СМС и чтение счетов проверены живым клиентом банка; первый вход с нового устройства требует подтверждения личности.",
       "capabilities": [
         "accounts",
         "cards",
@@ -125,11 +125,11 @@
         "sha256": "1394a67311977bf22e1f23bb97e8bdc4c789ba9b9fa453a74469cc239d107cb8"
       },
       "spec": {
-        "version": "1.1.3",
-        "minEngine": "0.3.6",
-        "url": "specs/otp-1.1.3.ubx",
-        "sha256": "a4ca738ed1951a4892486de8c5227dfcdece5b56d01352d756b0ca5b8be527b3",
-        "size": 15053,
+        "version": "1.2.0",
+        "minEngine": "0.4.0",
+        "url": "specs/otp-1.2.0.ubx",
+        "sha256": "8c8d8a7275b427e9752f576b5069100381f7c14e885ecb26babcc22848bd8dae",
+        "size": 20899,
         "keyId": "spec-2026-11"
       }
     },
@@ -139,7 +139,7 @@
       "shortName": "Freedom",
       "color": "#0FBA6A",
       "status": "beta",
-      "statusNote": "Счета и карты. Истории нет до прохождения верификации; автоматического продления сессии нет.",
+      "statusNote": "Вход по СМС и чтение счетов/карт проверены живым клиентом; история закрыта KYC-гейтом банка, тихого продления SID нет.",
       "capabilities": [
         "accounts",
         "cards"
@@ -153,7 +153,7 @@
         "version": "1.0.0",
         "minEngine": "0.1.0",
         "url": "specs/freedom-1.0.0.ubx",
-        "sha256": "8e0ddfa06dcd67911b3020056e504c2c2df524eb72a082031be9e6cf31acad21",
+        "sha256": "970e09902d22092911e0d4538ef3f4dc70c414b02dbbca6ab6793d80beab0b1d",
         "size": 6761,
         "keyId": "spec-2026-11"
       }
@@ -164,7 +164,7 @@
       "shortName": "Финуслуги",
       "color": "#FF0508",
       "status": "beta",
-      "statusNote": "Вклады, кошелёк и история кошелька. Карт нет.",
+      "statusNote": "Вход, вклады, кошелёк и история кошелька проверены живым прогоном; кредитные продукты не разобраны.",
       "capabilities": [
         "accounts",
         "transactions"
@@ -174,7 +174,7 @@
         "version": "0.2.2",
         "minEngine": "0.3.15",
         "url": "specs/finuslugi-0.2.2.ubx",
-        "sha256": "a9871712ccb9a85d24240ee67fd34656262299bba0529b25c117e64db7c41c27",
+        "sha256": "ec5714d261fcea2e5d67fcea303d9db72bd6e564be7f5fb459c461d6092abbf3",
         "size": 8580,
         "keyId": "spec-2026-11"
       }
@@ -185,7 +185,7 @@
       "shortName": "ДОМ.РФ",
       "color": "#8A2BE2",
       "status": "beta",
-      "statusNote": "Счета, карты, история и кэшбэк.",
+      "statusNote": "Мобильный вход (SRP + СМС), offline refresh token на 90 дней, счета/карты, история операций, кэшбэк и СБП по номеру телефона проверены живой сессией; сертификат Минцифры должен быть в хранилище устройства.",
       "capabilities": [
         "accounts",
         "cards",
@@ -199,11 +199,11 @@
         "sha256": "010fdf8ef272178d5c85e881a65fe83381485f5cebb0e777a5e90892545351ec"
       },
       "spec": {
-        "version": "2.2.1",
-        "minEngine": "0.3.7",
-        "url": "specs/domrf-2.2.1.ubx",
-        "sha256": "b87ab1f159e18e75494c613b5080007f8e5ad2480dd7a2a33c1b8fdf405002c7",
-        "size": 16760,
+        "version": "2.3.0",
+        "minEngine": "0.4.1",
+        "url": "specs/domrf-2.3.0.ubx",
+        "sha256": "eabcc7f46b44a2620ba8f26aba63a675dee0d8e46308baa2a254d7d5965a1d11",
+        "size": 21263,
         "keyId": "spec-2026-11"
       }
     },
@@ -213,13 +213,14 @@
       "shortName": "Ozon",
       "color": "#005BFF",
       "status": "beta",
-      "statusNote": "Счета, карты, история и кэшбэк. Вход и продление сессии — на странице банка.",
+      "statusNote": "Вход целиком в WebView: Ozon ID (телефон и код) и код-пароль банка на finance.ozon.ru, захват по cookie __OBANK_session (4.0.0, ADR-0046). Нативный Ozon ID убран: его блокирует антибот. 4.2.0: продление по требованию — refreshV2, затем тихий fast entry (pinpad + login по biometricToken), без фонового сторожа (ADR-0054). История — groupOperationsV3 с курсором и периодом; perPage не больше 50. 4.3.0: кэшбэк за прошлый месяц — из выплат LOYALTY_CASHBACK, своего отчёта по месяцам банк не отдаёт. 4.3.1: getFuture читает monthlyPromotionsState (13 категорий на декабрь) и capacity из clientSlots.",
       "capabilities": [
         "accounts",
         "cards",
         "transactions",
         "cashback",
-        "cashbackSelection"
+        "cashbackSelection",
+        "cashbackHistory"
       ],
       "sortOrder": 9,
       "logo": {
@@ -227,11 +228,11 @@
         "sha256": "7ae88e7faf86370dcf93f15ebcf0f0305cc28b1467745e943b1f217f779133cc"
       },
       "spec": {
-        "version": "4.2.0",
-        "minEngine": "0.3.13",
-        "url": "specs/ozon-4.2.0.ubx",
-        "sha256": "6f3b676f12c1df89788e78c626f6c62a5c9d3f4d6fa8eb5a579be932a254ec3e",
-        "size": 17786,
+        "version": "4.3.1",
+        "minEngine": "0.3.19",
+        "url": "specs/ozon-4.3.1.ubx",
+        "sha256": "a830f8120cbecedf82ce23de29e084ed977952b930501114b5b5d671fed79db9",
+        "size": 20240,
         "keyId": "spec-2026-11"
       }
     },
@@ -241,7 +242,7 @@
       "shortName": "Сбер",
       "color": "#21A038",
       "status": "beta",
-      "statusNote": "Счета, карты, история и кэшбэк. Вход по карте или СМС, продление — цифровым пасскодом.",
+      "statusNote": "Вход по карте/СМС в WebView: cookies забираются по UFS-паре и `sb_user` (2.3.0; без него пасскод не работает), продление — серверным пасскодом по мёртвой сессии, без сторожа и проактивных проверок. Пасскод device-bound (2.0.4); адрес кабинета после refresh — из Location 302 (2.0.5); SRP — hex и xPrehash:false, Process-Id/CSRF в заголовках (2.0.6); история — UFS /uoh-bh (2.1.0); 2.1.8 проверяет кабинет до «подключён»; 2.2.0 — «СберСпасибо» и актуальный UFS-хост.",
       "capabilities": [
         "accounts",
         "cards",
@@ -258,7 +259,7 @@
         "version": "2.3.7",
         "minEngine": "0.3.21",
         "url": "specs/sber-2.3.7.ubx",
-        "sha256": "31bee249a3c95dd415c3077c6fc67c13fbb60a380d4b88c664f905694df3fe8a",
+        "sha256": "0065ec867e56d9b6e2d965bd27fdc9a80229775ade8447c9c0520611af1cec83",
         "size": 23190,
         "keyId": "spec-2026-11"
       }
@@ -269,10 +270,11 @@
       "shortName": "Яндекс Пэй",
       "color": "#FC3F1D",
       "status": "beta",
-      "statusNote": "Кошелёк и карты.",
+      "statusNote": "Вход через WebView Яндекс ID с пуш-2FA, цифровой пасскод, кошелёк/карты и история баллов Плюса (GraphQL) проверены живой сессией 27.11.2026; СБП-перевод по номеру разобран и проверен живыми переводами 30.11.2026, но в spec v1 не выражается; нативный пароль упирается в antifraud `fv Exception`; категории/колесо/балдёж — в REST с service ticket, в спеке нет.",
       "capabilities": [
         "accounts",
-        "cards"
+        "cards",
+        "cashbackHistory"
       ],
       "sortOrder": 11,
       "logo": {
@@ -280,11 +282,11 @@
         "sha256": "e02063aea0815d4c0f7e33e01ee983020711e408f75a1e3f76226ba5afa7847f"
       },
       "spec": {
-        "version": "1.3.0",
-        "minEngine": "0.3.8",
-        "url": "specs/yandexpay-1.3.0.ubx",
-        "sha256": "3bf616b55fb9f06f37cacc88944b7c423655b7793ca14ef55d413e82a3444e31",
-        "size": 23351,
+        "version": "1.6.0",
+        "minEngine": "0.4.2",
+        "url": "specs/yandexpay-1.6.0.ubx",
+        "sha256": "53c2abcd6ae157a95ae62d159a549efe2907be7ff4483a95e804fc121a8a3f1f",
+        "size": 30608,
         "keyId": "spec-2026-11"
       }
     },
@@ -294,7 +296,7 @@
       "shortName": "Цифра",
       "color": "#1B0A40",
       "status": "beta",
-      "statusNote": "Счёт, карты и история. Карты и история проверены только по коду банка, не на живом аккаунте.",
+      "statusNote": "Живой вход, счёт и история (входящий/исходящий СБП) проверены 30.11.2026; карт на проверенном аккаунте нет — их маппинг данными банка не подтверждён.",
       "capabilities": [
         "cards",
         "transactions"
@@ -305,11 +307,11 @@
         "sha256": "5067ff2f38021978b498260a320623ae40ca791ef33ddf1ab724a7a431f7b782"
       },
       "spec": {
-        "version": "1.0.8",
-        "minEngine": "0.3.7",
-        "url": "specs/cifra-1.0.8.ubx",
-        "sha256": "9e2201c5ead94e709718dab874a526fb9e2e167a6e75a204d48ce6a3b6d9ea3b",
-        "size": 15182,
+        "version": "1.1.0",
+        "minEngine": "0.4.2",
+        "url": "specs/cifra-1.1.0.ubx",
+        "sha256": "c30e21d822d4f148003dfd499548a00c27da229dd71a0ec3ea75c729ee4b8e0e",
+        "size": 20892,
         "keyId": "spec-2026-11"
       }
     }
