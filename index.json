@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-01T08:08:03.471Z",
+  "generatedAt": "2026-12-01T08:25:00.345Z",
   "banks": [
     {
       "id": "tbank",
@@ -23,7 +23,7 @@
         "version": "1.0.3",
         "minEngine": "0.3.5",
         "url": "specs/tbank-1.0.3.ubx",
-        "sha256": "3fe1aae8d3fee0bc1476ca6aafb79e95742eb91d9bfff88cb75d775616ac164b",
+        "sha256": "e8f7eed58b7c9751b7f7bb5049d52d9059e57f2b3b248ed76207dc114f797cc2",
         "size": 55899,
         "keyId": "spec-2026-11"
       }
@@ -49,7 +49,7 @@
         "version": "2.1.0",
         "minEngine": "0.3.15",
         "url": "specs/vtb-2.1.0.ubx",
-        "sha256": "55ac91fc01bbe9e86acb4be48974696a6db99922e0a89a838a859ba423bdd2fb",
+        "sha256": "b3091d20407062bbef663a699e5b0ba2fd89d1b5a4ef63e3b9fe438e64c79d76",
         "size": 38255,
         "keyId": "spec-2026-11"
       }
@@ -76,7 +76,7 @@
         "version": "1.3.0",
         "minEngine": "0.4.0",
         "url": "specs/alfa-1.3.0.ubx",
-        "sha256": "3f5cfd387993c17b5409d295a903f1aa875de654c7fae4a1f89dc1ca9abf72ae",
+        "sha256": "277f1bcadafee524d09559fe28060aa9479d3735006628f98c16ee9bd4bb9b39",
         "size": 30451,
         "keyId": "spec-2026-11"
       }
@@ -102,7 +102,7 @@
         "version": "2.3.0",
         "minEngine": "0.4.0",
         "url": "specs/mts-2.3.0.ubx",
-        "sha256": "a88b6c884bdfb3024a10419acb34891257d7235922aa6f5f33d467f593a81a2b",
+        "sha256": "816392d4215cada02524e4a19c35c7fe243ddea3de4a6ccc043c48632a50bd1a",
         "size": 29397,
         "keyId": "spec-2026-11"
       }
@@ -128,7 +128,7 @@
         "version": "1.2.0",
         "minEngine": "0.4.0",
         "url": "specs/otp-1.2.0.ubx",
-        "sha256": "6d5cc880b591cf6318ca5e40948f73076ad97188c2f7ce75c456e9e7df14a685",
+        "sha256": "179bba6a6b5eab8272ee10fa33a1efc275be1a816705e9c66bf778a4532f86d5",
         "size": 20899,
         "keyId": "spec-2026-11"
       }
@@ -153,7 +153,7 @@
         "version": "1.0.0",
         "minEngine": "0.1.0",
         "url": "specs/freedom-1.0.0.ubx",
-        "sha256": "733d2c7e2c420cccbf2a22269e4eb07800e6c64a0a1743fe13b7c5aa3e39a177",
+        "sha256": "f5732bb4259274df71dd943bfb121c6362e5e29bfebb0aa09565b7ff94c91eed",
         "size": 6761,
         "keyId": "spec-2026-11"
       }
@@ -174,7 +174,7 @@
         "version": "0.2.2",
         "minEngine": "0.3.15",
         "url": "specs/finuslugi-0.2.2.ubx",
-        "sha256": "61ce7ca3e613df7e2326e1e50f8f1dcdc26cfd6e7850c9d898f7ad4d2cfc040a",
+        "sha256": "7dd0980f209b234a19570237cc9a9e394a784328ba21d41492bd1533cd3864b6",
         "size": 8580,
         "keyId": "spec-2026-11"
       }
@@ -202,7 +202,7 @@
         "version": "2.3.0",
         "minEngine": "0.4.1",
         "url": "specs/domrf-2.3.0.ubx",
-        "sha256": "8de55a51f109566525354f1ff6d44b841db7e9780b4304815c8911e5b6e3691c",
+        "sha256": "ca2dc19efc43bff0519508d31db2f96aa838629ee42932c46c2ca91644b61544",
         "size": 21263,
         "keyId": "spec-2026-11"
       }
@@ -231,7 +231,7 @@
         "version": "4.3.1",
         "minEngine": "0.3.19",
         "url": "specs/ozon-4.3.1.ubx",
-        "sha256": "0e1da1a04a47ef540a8c7a97aa64ed4a5874fdf22c944c61343de6ac1eb2080a",
+        "sha256": "3ae275b8f6838b51837f9517d53690343edf4d2907163a12256c124f9f4b72ea",
         "size": 20240,
         "keyId": "spec-2026-11"
       }
@@ -259,7 +259,7 @@
         "version": "2.3.7",
         "minEngine": "0.3.21",
         "url": "specs/sber-2.3.7.ubx",
-        "sha256": "63f07d5ffa03e497bb6c31b9efe9ff5c1da24494367ea426afa88b048f924b40",
+        "sha256": "e9150542a551329b6dc0a4d775f5076758d377ca163052a69b7f5ce09427aa90",
         "size": 23190,
         "keyId": "spec-2026-11"
       }
@@ -282,11 +282,11 @@
         "sha256": "e02063aea0815d4c0f7e33e01ee983020711e408f75a1e3f76226ba5afa7847f"
       },
       "spec": {
-        "version": "1.6.16",
+        "version": "1.6.17",
         "minEngine": "0.4.2",
-        "url": "specs/yandexpay-1.6.16.ubx",
-        "sha256": "8dc2dbea7074be0e7eb2e431122c49329d70c6a4855bec2eb07b59ecfea203c7",
-        "size": 31189,
+        "url": "specs/yandexpay-1.6.17.ubx",
+        "sha256": "cb032ee2095fab9bf052701569172c2781ee7da1b445246045c1dc2a9fb25a96",
+        "size": 30908,
         "keyId": "spec-2026-11"
       }
     },
@@ -310,7 +310,7 @@
         "version": "1.1.3",
         "minEngine": "0.4.2",
         "url": "specs/cifra-1.1.3.ubx",
-        "sha256": "5d9731f76b7b5486e19d4d3987a77423afb129b13ce7833174a426cac4d057d3",
+        "sha256": "50729bbdddd087d39cb70faeb3478a448967eb6c84e5084ce11c98674998dd13",
         "size": 20964,
         "keyId": "spec-2026-11"
       }
