@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-02T12:16:24.427Z",
+  "generatedAt": "2026-12-02T12:52:53.974Z",
   "banks": [
     {
       "id": "tbank",
@@ -114,11 +114,12 @@
       "shortName": "ОТП",
       "color": "#0A9B4B",
       "status": "beta",
-      "statusNote": "Вход по СМС, чтение счетов и СБП-перевод по номеру проверены живым клиентом; новый вход с нового устройства требует подтверждения личности.",
+      "statusNote": "Вход по СМС, чтение счетов, карт, истории, категории кэшбэка и СБП-перевод проверены живым клиентом; выбор категорий из приложения не проверен, новый вход с нового устройства требует подтверждения личности.",
       "capabilities": [
         "accounts",
         "cards",
-        "transactions"
+        "transactions",
+        "cashback"
       ],
       "sortOrder": 5,
       "logo": {
@@ -126,11 +127,11 @@
         "sha256": "1394a67311977bf22e1f23bb97e8bdc4c789ba9b9fa453a74469cc239d107cb8"
       },
       "spec": {
-        "version": "1.2.7",
+        "version": "1.3.0",
         "minEngine": "0.4.0",
-        "url": "specs/otp-1.2.7.ubx",
-        "sha256": "0e7029c44d0ec57cb44d6b5b94d946c1436e74871ddedbe01cc8c93c261805af",
-        "size": 21975,
+        "url": "specs/otp-1.3.0.ubx",
+        "sha256": "2b661d970a0a440ecdc037b58d016c43788c1b219c2376afb0befbe5bc8d8248",
+        "size": 23684,
         "keyId": "spec-2026-11"
       }
     },
@@ -257,11 +258,11 @@
         "sha256": "9cec0b89f483d3d7cb4df10f8213f6822c9980084e1042ea264d0d38ed686563"
       },
       "spec": {
-        "version": "2.3.8",
+        "version": "2.3.9",
         "minEngine": "0.3.21",
-        "url": "specs/sber-2.3.8.ubx",
-        "sha256": "d35eb6407c9bb26ab4a224524b492e04c51033f98ae5eca562ef2da2d9a6b51f",
-        "size": 23262,
+        "url": "specs/sber-2.3.9.ubx",
+        "sha256": "57fda7bca732ff327a24062d455bd877608a6bf6316570c27eae7664991dc99a",
+        "size": 23238,
         "keyId": "spec-2026-11"
       }
     },
@@ -308,11 +309,11 @@
         "sha256": "5067ff2f38021978b498260a320623ae40ca791ef33ddf1ab724a7a431f7b782"
       },
       "spec": {
-        "version": "1.1.4",
+        "version": "1.1.5",
         "minEngine": "0.4.2",
-        "url": "specs/cifra-1.1.4.ubx",
-        "sha256": "c29b8ce7e5c9187a74dd5c97042ea05592d9bffb88f0ddd95cc2383caea95304",
-        "size": 21459,
+        "url": "specs/cifra-1.1.5.ubx",
+        "sha256": "21a433375f444e1693ba157884d71c7c5f0d4bc74a6b46815c31ec94957f739f",
+        "size": 21791,
         "keyId": "spec-2026-11"
       }
     }
