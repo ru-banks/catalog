@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-02T07:31:27.905Z",
+  "generatedAt": "2026-12-02T07:59:38.150Z",
   "banks": [
     {
       "id": "tbank",
@@ -23,7 +23,7 @@
         "version": "1.0.3",
         "minEngine": "0.3.5",
         "url": "specs/tbank-1.0.3.ubx",
-        "sha256": "ef33fcc5927059b7fcad08b10ab9a2f3d81d57f0c9d32d1b9bb2ba1c7da980c1",
+        "sha256": "71b6130224fa234297739c78a6ff5b32b8c1d3c3ced43216e308c51bc591ab11",
         "size": 55899,
         "keyId": "spec-2026-11"
       }
@@ -49,7 +49,7 @@
         "version": "2.1.0",
         "minEngine": "0.3.15",
         "url": "specs/vtb-2.1.0.ubx",
-        "sha256": "904f4a2b2a9818d93fe80bfe6c360064e1889c30f0791acc8e09b284c5013d40",
+        "sha256": "336e39d40f14c0f80a3ede8b56842fd6c8fa3f8feeab7003a45a7dcf21825cc1",
         "size": 38255,
         "keyId": "spec-2026-11"
       }
@@ -65,7 +65,8 @@
         "accounts",
         "cards",
         "transactions",
-        "cashbackHistory"
+        "cashbackHistory",
+        "transferBySbp"
       ],
       "sortOrder": 3,
       "logo": {
@@ -73,11 +74,11 @@
         "sha256": "e53214db35215a081e1a1003cec48f6163c9fd1fde7191f90c198bf1f9796df0"
       },
       "spec": {
-        "version": "1.3.0",
-        "minEngine": "0.4.0",
-        "url": "specs/alfa-1.3.0.ubx",
-        "sha256": "521272c15db207623d16d1c2d707d508ede010ca4593be0027f80a16552c7043",
-        "size": 30451,
+        "version": "1.4.0",
+        "minEngine": "0.4.5",
+        "url": "specs/alfa-1.4.0.ubx",
+        "sha256": "9916e34766c20dac424eaf8c20540afc43447839c65b9cab9aa25da89a257513",
+        "size": 34571,
         "keyId": "spec-2026-11"
       }
     },
@@ -102,7 +103,7 @@
         "version": "2.3.0",
         "minEngine": "0.4.0",
         "url": "specs/mts-2.3.0.ubx",
-        "sha256": "8a7531fffca001543ac495611e0b3513e57d0fd69dc2d3a8efa8a8240ede2bd6",
+        "sha256": "ce90f9cf52369648fc34002da966c8e36aff8dfd6d339add1a009916d12f637b",
         "size": 29397,
         "keyId": "spec-2026-11"
       }
@@ -128,7 +129,7 @@
         "version": "1.2.7",
         "minEngine": "0.4.0",
         "url": "specs/otp-1.2.7.ubx",
-        "sha256": "4b9767554c53120c237a6bc3eef39f9a491c43f958a8033614d7e880e183760f",
+        "sha256": "9f8366300bf73b4807eb5124671f7a821b0c92ab94c16465c4435bb04089a9d2",
         "size": 21975,
         "keyId": "spec-2026-11"
       }
@@ -153,7 +154,7 @@
         "version": "1.0.0",
         "minEngine": "0.1.0",
         "url": "specs/freedom-1.0.0.ubx",
-        "sha256": "8339b451238d3ce6f80c8117c5069659b28143b412d2cb893d6f70775fdede44",
+        "sha256": "3a84bef742ca62ef500e2478a534b9d8d49ab06ade014d1c0083a1909a24f9c4",
         "size": 6761,
         "keyId": "spec-2026-11"
       }
@@ -174,7 +175,7 @@
         "version": "0.2.3",
         "minEngine": "0.3.15",
         "url": "specs/finuslugi-0.2.3.ubx",
-        "sha256": "fc1a209fd54215b5753b6bcc3bc63ca00b57b6f077209ade21f1cf9e5950d894",
+        "sha256": "2b05b1d47850cf73ab43351021787ab41b867c4a33c3501d753ecffe10f16618",
         "size": 8597,
         "keyId": "spec-2026-11"
       }
@@ -202,7 +203,7 @@
         "version": "2.3.0",
         "minEngine": "0.4.1",
         "url": "specs/domrf-2.3.0.ubx",
-        "sha256": "9a22aea6b19c939159ae099af746d889b3041538281132dee897170451ce19a8",
+        "sha256": "c9bf789e7d8a1db5b17902c940b510431463fea3ebb1a74c66671eef18254fe1",
         "size": 21263,
         "keyId": "spec-2026-11"
       }
@@ -231,7 +232,7 @@
         "version": "4.3.1",
         "minEngine": "0.3.19",
         "url": "specs/ozon-4.3.1.ubx",
-        "sha256": "f1869e66839ada85525126d8114755bb36de6c939ba70b7ea3e52d20334abeaa",
+        "sha256": "6c506fe60fdfae45974dfe931765e95eadf6879254adce9bb5498c7df7d0820a",
         "size": 20240,
         "keyId": "spec-2026-11"
       }
@@ -259,7 +260,7 @@
         "version": "2.3.8",
         "minEngine": "0.3.21",
         "url": "specs/sber-2.3.8.ubx",
-        "sha256": "d151bd9b363afcdade4400add48b957f1ffd1013c3bb293156ca027789f5e41e",
+        "sha256": "cc0dfe986b7370a8ed0e8a1c2e26dfa075c1c77628ea2824f2219aa5c554193a",
         "size": 23262,
         "keyId": "spec-2026-11"
       }
@@ -270,7 +271,7 @@
       "shortName": "Яндекс Пэй",
       "color": "#FC3F1D",
       "status": "beta",
-      "statusNote": "Вход через WebView Яндекс ID с пуш-2FA, цифровой пасскод, кошелёк/карты и история баллов Плюса (GraphQL) проверены живой сессией 27.11.2026; СБП-перевод по номеру проверен живыми переводами 30.11.2026; категории кэшбэка выбираются на странице Яндекс Пэя внутри приложения (webUrl).",
+      "statusNote": "Вход через WebView Яндекс ID с пуш-2FA, цифровой пасскод, кошелёк/карты и история баллов Плюса (GraphQL) проверены живой сессией 27.11.2026; СБП-перевод по номеру разобран и проверен живыми переводами 30.11.2026, но в spec v1 не выражается; нативный пароль упирается в antifraud `fv Exception`; категории/колесо/балдёж — в REST с service ticket, в спеке нет.",
       "capabilities": [
         "accounts",
         "cards",
@@ -285,7 +286,7 @@
         "version": "1.6.19",
         "minEngine": "0.4.2",
         "url": "specs/yandexpay-1.6.19.ubx",
-        "sha256": "b5cb3e248096ed05a068ca0aaf0193981f64ddc4c4775ad53ce417ede2dcb053",
+        "sha256": "13cfa502d38bd8760edfe2293d2f48a45fecd94c7182f6ee7543e6638255a5f6",
         "size": 31341,
         "keyId": "spec-2026-11"
       }
@@ -310,7 +311,7 @@
         "version": "1.1.3",
         "minEngine": "0.4.2",
         "url": "specs/cifra-1.1.3.ubx",
-        "sha256": "2c63879e72dc082cbce63ffe158dfd75142a5266ae0d58706c48da3b2746f04d",
+        "sha256": "889cec3744cac76b2e06261599f7a740b822e22b2eeb6f8e263e15c0514f1808",
         "size": 20964,
         "keyId": "spec-2026-11"
       }

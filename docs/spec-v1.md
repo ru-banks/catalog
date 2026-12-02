@@ -30,6 +30,7 @@
 | `check` | нет | Лёгкая проверка живости сессии. |
 | `refresh` | нет | Тихий рефреш сессии. |
 | `cashback` | нет | Программы кэшбэка и выбор категорий. |
+| `antibot` | нет | Антибот-челлендж до выдачи сессии (см. §5.8). |
 | `errors` | нет | Правила «ответ банка → `BankError.kind`». |
 
 Пример шапки:
@@ -474,6 +475,36 @@ vars)` (подстановка `${name}` из объекта), `get(table, key, 
 Движок добавляет `bankId`; остальные поля — из `map`. Обязательные поля домена —
 в [`capabilities.md`](capabilities.md).
 
+### 5.8. Антибот-челлендж — `antibot` (движок 0.4.4)
+
+Если банк до выдачи сессии отвечает 403 с `incidentId`/`mfToken` и ждёт
+«запечатанный отпечаток», это описывается спекой. В приложении нет банковских
+значений — только конверт.
+
+```json
+"antibot": {
+  "kind": "sealed-fingerprint",
+  "resultUrl": "https://api.example/abt/result-mobile",
+  "keyMaterial": "<base64, 32 байта>",
+  "headers": { "x-sdk-name": "example" },
+  "profile": {
+    "androidModel": "Pixel 7",
+    "androidDeviceId": "$deviceId"
+  }
+}
+```
+
+- `keyMaterial` — 32 байта в base64. Ключ =
+  `keyMaterial[:24] || utf8(incidentId)[-8:]`, конверт —
+  `base64(iv || AES-256-CFB(key, plaintext))`, `iv` — 16 случайных байт.
+- `profile` — JSON в plaintext после `<ms>,`. `$deviceId` заменяется случайным
+  id устройства.
+- `headers` — заголовки SDK, без которых сервер не принимает отпечаток.
+- Ответ: `{ "isValid": true }` и cookies пропуска.
+
+WebView-челлендж (403 с `challengeURL`) настроек не требует — это общий механизм
+приложения.
+
 ## 6. Проверка сессии, рефреш, ошибки
 
 ### 6.1. `check`
@@ -622,6 +653,20 @@ UI), `code` (выражение с кодом банка для логов), `re
 `programs` — обычное чтение (§5). Поля программы и категории — в
 [`capabilities.md`](capabilities.md). `select` выбирает по одной категории и
 пропускает уже выбранные; снятие выбора не поддерживается.
+
+`programs` и `history` необязательны по отдельности, но хотя бы одно поле
+должно быть объявлено. Банк может отдавать только историю начислений, без
+выбора категорий: тогда `listCashbackPrograms()` возвращает `unsupported`, а
+`cashback.history` читается сама по себе.
+
+```json
+"cashback": {
+  "history": { "request": { "method": "GET", "path": "/cashback/history" },
+    "items": "$.months[*]", "map": { "periodKey": "$.period",
+      "status": "'received'", "amounts": { "unit": "'points'",
+        "unitLabel": "'баллы'", "amount": "moneyMajor($.amount,'RUB')" } } }
+}
+```
 
 Расширения:
 
