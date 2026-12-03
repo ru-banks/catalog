@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T07:37:52.819Z",
+  "generatedAt": "2026-12-03T07:56:34.979Z",
   "banks": [
     {
       "id": "tbank",
@@ -74,11 +74,11 @@
         "sha256": "e53214db35215a081e1a1003cec48f6163c9fd1fde7191f90c198bf1f9796df0"
       },
       "spec": {
-        "version": "1.4.0",
+        "version": "1.4.1",
         "minEngine": "0.4.5",
-        "url": "specs/alfa-1.4.0.ubx",
-        "sha256": "38e78f5c91b5c030f2e12654e8b08b66d266ca2d898848d22b56e3f29f1ef44f",
-        "size": 34571,
+        "url": "specs/alfa-1.4.1.ubx",
+        "sha256": "64c66997f2cc71051519e54319deaf9fdf3df665bdca72e412dac04f1e65b783",
+        "size": 34628,
         "keyId": "spec-2026-11"
       }
     },
@@ -258,11 +258,11 @@
         "sha256": "9cec0b89f483d3d7cb4df10f8213f6822c9980084e1042ea264d0d38ed686563"
       },
       "spec": {
-        "version": "2.4.0",
+        "version": "2.4.1",
         "minEngine": "0.3.21",
-        "url": "specs/sber-2.4.0.ubx",
-        "sha256": "c9ac106c955d73bc60507cd3423661bbfa90a232d1df351f0500436e7e39a77d",
-        "size": 23220,
+        "url": "specs/sber-2.4.1.ubx",
+        "sha256": "f45fef20d6219efd52e0ac8309fbae2f9d8a551da03781a1c11a093e6d950460",
+        "size": 23268,
         "keyId": "spec-2026-11"
       }
     },
