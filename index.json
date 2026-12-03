@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T12:20:31.741Z",
+  "generatedAt": "2026-12-03T12:50:03.698Z",
   "banks": [
     {
       "id": "tbank",
@@ -8,7 +8,7 @@
       "shortName": "Т-Банк",
       "color": "#FFDD2D",
       "status": "beta",
-      "statusNote": "Parity на записанных ответах и фейковом SSO; живой вход через спеку не проверялся.",
+      "statusNote": "Счета, карты, история, кэшбэк и СБП-перевод по номеру. Живой вход проверен.",
       "capabilities": [
         "accounts",
         "cards",
@@ -21,11 +21,11 @@
         "sha256": "e5d267e746e4aa70ad03d7807a543eeeb11203313985b3bab2e7dd864ca22424"
       },
       "spec": {
-        "version": "1.1.6",
+        "version": "1.1.7",
         "minEngine": "0.4.2",
-        "url": "specs/tbank-1.1.6.ubx",
-        "sha256": "c7567f7737a68649921196dd802359493baf346f92ab002152f14f318a57e355",
-        "size": 59590,
+        "url": "specs/tbank-1.1.7.ubx",
+        "sha256": "88174ce9fde50db4b2999f07133e92546f622526364ddaee4e13debd2eb538b6",
+        "size": 59583,
         "keyId": "spec-2026-11"
       }
     },
@@ -245,7 +245,7 @@
       "shortName": "Сбер",
       "color": "#21A038",
       "status": "beta",
-      "statusNote": "Вход по карте/СМС в WebView: cookies забираются по UFS-паре и `sb_user` (2.3.0; без него пасскод не работает), продление — серверным пасскодом по мёртвой сессии, без сторожа и проактивных проверок. Пасскод device-bound (2.0.4); адрес кабинета после refresh — из Location 302 (2.0.5); SRP — hex и xPrehash:false, Process-Id/CSRF в заголовках (2.0.6); история — UFS /uoh-bh (2.1.0); 2.1.8 проверяет кабинет до «подключён»; 2.2.0 — «СберСпасибо» и актуальный UFS-хост.",
+      "statusNote": "Счета, карты, история и кэшбэк. Вход по карте или СМС, продление — цифровым пасскодом. Банк регулярно присылает пуши о входе.",
       "capabilities": [
         "accounts",
         "cards",
@@ -259,11 +259,11 @@
         "sha256": "9cec0b89f483d3d7cb4df10f8213f6822c9980084e1042ea264d0d38ed686563"
       },
       "spec": {
-        "version": "2.4.1",
+        "version": "2.4.2",
         "minEngine": "0.3.21",
-        "url": "specs/sber-2.4.1.ubx",
-        "sha256": "5f3699de93d4a2167ddc6e402b8c0d905a7f1f823b0db79c118af5e565b919bb",
-        "size": 23268,
+        "url": "specs/sber-2.4.2.ubx",
+        "sha256": "bd1696b2848a70de2c44e246501427da8efbfd37f4d55ed6585acc0c0cb7ad99",
+        "size": 22788,
         "keyId": "spec-2026-11"
       }
     },

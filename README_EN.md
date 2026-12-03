@@ -18,28 +18,27 @@ docs/                 documentation for people who write specifications
 
 ## Supported banks
 
-The table matches the catalog as of 27 November 2026; exact versions and
+The table matches the catalog as of 3 December 2026; exact versions and
 capability lists are in [`index.json`](index.json).
 
 `✓` — available in the published specification, `—` — not available.
 
 | Bank | Balances | Cards | Transaction history | Cashback and category selection | SBP transfer | Limitations |
 |---|:---:|:---:|:---:|:---:|:---:|---|
-| **T-Bank** | ✓ | ✓ | ✓ | ✓ | — | — |
+| **T-Bank** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | **VTB** | ✓ | ✓ | ✓ | ✓ | — | — |
-| **Alfa-Bank** | ✓ | ✓ | ✓ | ✓ | — | — |
-| **MTS Dengi** | ✓ | ✓ | ✓ | ✓ | — | Only the MTS Dengi bank is supported; MTS Bank and its cards, including the "MTS Dengi" card, are not read. |
-| **OTP Bank** | ✓ | ✓ | ✓ | — | — | — |
+| **Alfa-Bank** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| **MTS Dengi** | ✓ | ✓ | ✓ | ✓ | ✓ | Only the MTS Dengi bank is supported; MTS Bank and its cards, including the "MTS Dengi" card, are not read. |
+| **OTP Bank** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | **Freedom Bank** | ✓ | ✓ | — | — | — | History is unavailable until verification; there is no automatic session refresh. |
 | **Finuslugi** | ✓ | — | ✓ | — | — | History is available only for the wallet; deposits are not included. |
-| **DOM.RF Bank** | ✓ | ✓ | ✓ | ✓ | — | — |
+| **DOM.RF Bank** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | **Ozon Bank** | ✓ | ✓ | ✓ | ✓ | — | — |
-| **SberBank** | ✓ | ✓ | ✓ | ✓ | — | — |
-| **Yandex Pay** | ✓ | ✓ | — | — | — | — |
-| **Cifra Bank** | ✓ | ✓ | ✓ | — | — | Cards and history have not been tested on a live account. |
+| **SberBank** | ✓ | ✓ | ✓ | ✓ | — | The bank regularly sends push notifications about logins. |
+| **Yandex Pay** | ✓ | ✓ | — | — | ✓ | Cashback categories are visible, but the selection is not saved. |
+| **Cifra Bank** | ✓ | ✓ | ✓ | — | ✓ | Cards have not been tested on a live account. |
 
-SBP transfers are not included in the published specifications yet: the app only
-reads data. That is the next step, not a hidden feature.
+SBP transfer means a transfer by phone number to another bank.
 
 ## Adding a bank
 
