@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T07:12:39.538Z",
+  "generatedAt": "2026-12-03T07:37:52.819Z",
   "banks": [
     {
       "id": "tbank",
@@ -20,11 +20,11 @@
         "sha256": "e5d267e746e4aa70ad03d7807a543eeeb11203313985b3bab2e7dd864ca22424"
       },
       "spec": {
-        "version": "1.0.5",
+        "version": "1.0.6",
         "minEngine": "0.3.5",
-        "url": "specs/tbank-1.0.5.ubx",
-        "sha256": "fb5a7a26e98f60b25fbd73e8c2c6e2f5d93a71e5bd50226a21d515f86fa61ef8",
-        "size": 56052,
+        "url": "specs/tbank-1.0.6.ubx",
+        "sha256": "2da6abd9b5050d43fd7d3a18e37244fd2343f659c51ad2d925b2b3fe6a9e1686",
+        "size": 55960,
         "keyId": "spec-2026-11"
       }
     },
