@@ -26,9 +26,9 @@ capability lists are in [`index.json`](index.json).
 | Bank | Balances | Cards | Transaction history | Cashback and category selection | SBP transfer | Limitations |
 |---|:---:|:---:|:---:|:---:|:---:|---|
 | **T-Bank** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| **VTB** | ✓ | ✓ | ✓ | ✓ | — | SBP transfer has been tested live but is not included in the published specification yet. |
+| **VTB** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | **Alfa-Bank** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| **MTS Dengi** | ✓ | ✓ | ✓ | ✓ | ✓ | Only the MTS Dengi bank is supported; MTS Bank and its cards, including the "MTS Dengi" card, are not read. |
+| **MTS Dengi** | ✓ | ✓ | ✓ | ✓ | ✓ | The MTS Dengi card is not supported. |
 | **OTP Bank** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | **Freedom Bank** | ✓ | ✓ | — | — | — | History is unavailable until verification; there is no automatic session refresh. |
 | **Finuslugi** | ✓ | — | ✓ | — | — | History is available only for the wallet; deposits are not included. |
