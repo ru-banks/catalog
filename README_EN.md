@@ -26,7 +26,7 @@ capability lists are in [`index.json`](index.json).
 | Bank | Balances | Cards | Transaction history | Cashback and category selection | SBP transfer | Limitations |
 |---|:---:|:---:|:---:|:---:|:---:|---|
 | **T-Bank** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| **VTB** | ✓ | ✓ | ✓ | ✓ | — | — |
+| **VTB** | ✓ | ✓ | ✓ | ✓ | — | SBP transfer has been tested live but is not included in the published specification yet. |
 | **Alfa-Bank** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | **MTS Dengi** | ✓ | ✓ | ✓ | ✓ | ✓ | Only the MTS Dengi bank is supported; MTS Bank and its cards, including the "MTS Dengi" card, are not read. |
 | **OTP Bank** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
@@ -35,8 +35,8 @@ capability lists are in [`index.json`](index.json).
 | **DOM.RF Bank** | ✓ | ✓ | ✓ | ✓ | ✓ | — |
 | **Ozon Bank** | ✓ | ✓ | ✓ | ✓ | — | — |
 | **SberBank** | ✓ | ✓ | ✓ | ✓ | — | The bank regularly sends push notifications about logins. |
-| **Yandex Pay** | ✓ | ✓ | — | — | ✓ | Cashback categories are visible, but the selection is not saved. |
-| **Cifra Bank** | ✓ | ✓ | ✓ | — | ✓ | Cards have not been tested on a live account. |
+| **Yandex Pay** | ✓ | ✓ | — | — | ✓ | Transaction history is available in the API but is returned as a DivKit tree and is not implemented in the specification; cashback category selection is not saved. |
+| **Cifra Bank** | ✓ | ✓ | ✓ | — | ✓ | Cards have not been tested: there were none on the live account; the account and history were tested. |
 
 SBP transfer means a transfer by phone number to another bank.
 
