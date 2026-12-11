@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T13:06:00.433Z",
+  "generatedAt": "2026-12-11T06:58:10.617Z",
   "banks": [
     {
       "id": "tbank",
@@ -15,6 +15,11 @@
         "transactions",
         "transferBySbp"
       ],
+      "platforms": [
+        "android",
+        "ios",
+        "tg"
+      ],
       "sortOrder": 1,
       "logo": {
         "url": "logos/tbank.png",
@@ -24,7 +29,7 @@
         "version": "1.1.7",
         "minEngine": "0.4.2",
         "url": "specs/tbank-1.1.7.ubx",
-        "sha256": "2a2094e6012ea06ac94540ed061886173f9af0a89a13f6f9cccfb249fbad5439",
+        "sha256": "778ea8ca7fe0527947fad3c7fd9ba42bb1860830de5d5670d906eb3c02f10f73",
         "size": 59583,
         "keyId": "spec-2026-11"
       }
@@ -42,6 +47,10 @@
         "transactions",
         "transferBySbp"
       ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
       "sortOrder": 2,
       "logo": {
         "url": "logos/vtb.png",
@@ -51,7 +60,7 @@
         "version": "2.2.0",
         "minEngine": "0.4.2",
         "url": "specs/vtb-2.2.0.ubx",
-        "sha256": "adef5f388c2d48042ee44e5042d17d09f7de03b14c95f18e8a5fffa14fab4daf",
+        "sha256": "28548bbdad51d9336dec171c77efdde4832aec858b92879ab098de0d38b48769",
         "size": 43407,
         "keyId": "spec-2026-11"
       }
@@ -70,6 +79,10 @@
         "cashbackHistory",
         "transferBySbp"
       ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
       "sortOrder": 3,
       "logo": {
         "url": "logos/alfa.png",
@@ -79,7 +92,7 @@
         "version": "1.4.1",
         "minEngine": "0.4.5",
         "url": "specs/alfa-1.4.1.ubx",
-        "sha256": "f2f7a2d5e13b22d2b995213dc3a5a6f8e53ec25a15af33d7c1d25b2dd2f33267",
+        "sha256": "b23fcf6740df4103617171e660115b86593e6e15b3db8d98ebd459e0b41125a1",
         "size": 34628,
         "keyId": "spec-2026-11"
       }
@@ -96,6 +109,10 @@
         "cards",
         "transactions"
       ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
       "sortOrder": 4,
       "logo": {
         "url": "logos/mts.png",
@@ -105,7 +122,7 @@
         "version": "2.3.0",
         "minEngine": "0.4.0",
         "url": "specs/mts-2.3.0.ubx",
-        "sha256": "daba8a7f4a80b7da3db1f2cf7865c2086b7549e582438692aa4865800500d068",
+        "sha256": "269efabd33b0c4ff3cc2892e20165e149cd515e472232280bc136cc6a98bcdd7",
         "size": 29397,
         "keyId": "spec-2026-11"
       }
@@ -123,6 +140,10 @@
         "transactions",
         "cashback"
       ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
       "sortOrder": 5,
       "logo": {
         "url": "logos/otp.png",
@@ -132,7 +153,7 @@
         "version": "1.3.1",
         "minEngine": "0.4.0",
         "url": "specs/otp-1.3.1.ubx",
-        "sha256": "4041514ed3d20eb138b5c8332fc346d87a77ee6b28c3beb79c763d0e4a49d0a0",
+        "sha256": "6337a67289b4512b9f7a5f789a2ea7382802a45660b4dfc3bdd581ac99aa09ad",
         "size": 24252,
         "keyId": "spec-2026-11"
       }
@@ -148,6 +169,10 @@
         "accounts",
         "cards"
       ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
       "sortOrder": 6,
       "logo": {
         "url": "logos/freedom.png",
@@ -157,7 +182,7 @@
         "version": "1.0.0",
         "minEngine": "0.1.0",
         "url": "specs/freedom-1.0.0.ubx",
-        "sha256": "9fa113a93164b8fb58c3cba2a7bae6a5b093cbd22d65e842f0bf3ee227a483c6",
+        "sha256": "e179638c456b81db96bc73406a93a26a869bfb75316a86ff55c00d100ac74515",
         "size": 6761,
         "keyId": "spec-2026-11"
       }
@@ -173,12 +198,16 @@
         "accounts",
         "transactions"
       ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
       "sortOrder": 7,
       "spec": {
         "version": "0.2.3",
         "minEngine": "0.3.15",
         "url": "specs/finuslugi-0.2.3.ubx",
-        "sha256": "62f39430e2180fbbdbe588fde24606a9ede2da7aceef8a4b0d2a94b5bc3ee506",
+        "sha256": "7175e63d4800b148c6051fde972ea5f1cac5d3fb135dbdbd135db6433585948c",
         "size": 8597,
         "keyId": "spec-2026-11"
       }
@@ -197,6 +226,11 @@
         "cashback",
         "cashbackSelection"
       ],
+      "platforms": [
+        "android",
+        "ios",
+        "tg"
+      ],
       "sortOrder": 8,
       "logo": {
         "url": "logos/domrf.png",
@@ -206,7 +240,7 @@
         "version": "2.4.0",
         "minEngine": "0.4.1",
         "url": "specs/domrf-2.4.0.ubx",
-        "sha256": "73aed69d2ac4cd6ebd8159a60107d360462312eb6c8064f174f44d9b28772f02",
+        "sha256": "d623564f9bb70479be80f2b95c1165dc92cc1c849b59fc9b85db94a714dd1c64",
         "size": 21876,
         "keyId": "spec-2026-11"
       }
@@ -226,6 +260,10 @@
         "cashbackSelection",
         "cashbackHistory"
       ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
       "sortOrder": 9,
       "logo": {
         "url": "logos/ozon.png",
@@ -235,7 +273,7 @@
         "version": "4.3.1",
         "minEngine": "0.3.19",
         "url": "specs/ozon-4.3.1.ubx",
-        "sha256": "201635ca1bb9fe3c3886f8b60e4597b8c23b9eba843656092f0463f4a440fb63",
+        "sha256": "514497f9937d248b711c3899fbfcdbe72b663906e3e52022042497ad275137e0",
         "size": 20240,
         "keyId": "spec-2026-11"
       }
@@ -254,6 +292,10 @@
         "cashback",
         "cashbackSelection"
       ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
       "sortOrder": 10,
       "logo": {
         "url": "logos/sber.png",
@@ -263,7 +305,7 @@
         "version": "2.4.2",
         "minEngine": "0.3.21",
         "url": "specs/sber-2.4.2.ubx",
-        "sha256": "4eb16e1f0aa89783b87c477f3209ba39085cb4fcd16b05d01b2ea2ab58f13362",
+        "sha256": "42c33a70abd9ad344cc6a724c1a6d72d552be2b6133d7c813495473bdf03d438",
         "size": 22788,
         "keyId": "spec-2026-11"
       }
@@ -280,6 +322,10 @@
         "cards",
         "cashbackHistory"
       ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
       "sortOrder": 11,
       "logo": {
         "url": "logos/yandexpay.png",
@@ -289,7 +335,7 @@
         "version": "1.6.20",
         "minEngine": "0.4.2",
         "url": "specs/yandexpay-1.6.20.ubx",
-        "sha256": "7ca4a22ead2f6c6f1dd3a3b35c407f06cb6c2a3360566e9b1e99700eeb4f2e4e",
+        "sha256": "e79875d97be2c50a5b319db3055c4bf7ccce45f746da6e88f9936ca26eb0a75a",
         "size": 31462,
         "keyId": "spec-2026-11"
       }
@@ -305,6 +351,10 @@
         "cards",
         "transactions"
       ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
       "sortOrder": 12,
       "logo": {
         "url": "logos/cifra.png",
@@ -314,7 +364,7 @@
         "version": "1.1.5",
         "minEngine": "0.4.2",
         "url": "specs/cifra-1.1.5.ubx",
-        "sha256": "a9d4097754eab9c3bd599fca4888dc4369f581826370c4e357617d2b208ee9f5",
+        "sha256": "18a3aa4ed895f288366701b05dce1b06620141ca0a414c794387f783be137e6c",
         "size": 21791,
         "keyId": "spec-2026-11"
       }
