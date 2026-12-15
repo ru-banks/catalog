@@ -730,6 +730,7 @@ UI), `code` (выражение с кодом банка для логов), `re
       "title": "$.title",
       "subtitle": "$.subtitle",
       "imageUrl": "$.image",
+      "icon": "$.iconUrl",
       "periodTo": "$.endDate"
     }
   },
@@ -769,7 +770,8 @@ UI), `code` (выражение с кодом банка для логов), `re
 
 - `list` — обычное чтение (§5). Поля игры: `id`, `kind`
   (`wheel | carousel | raffle | promo | other`), `title`, `subtitle?`,
-  `imageUrl?`, `partner?`, `periodFrom?`/`periodTo?`, `state`
+  `imageUrl?`, `icon?` (URL иконки мерчанта от банка или иконка
+  категории/механики), `partner?`, `periodFrom?`/`periodTo?`, `state`
   (`available | participated | completed | upcoming | closed`),
   `canParticipate?`, `canClaim?`, `prizes?` (возможные сектора/призы),
   `extraAttempt?` (`cost?`, `label?`, `paid?`).
