@@ -23,13 +23,14 @@
 | `meta` | да | `name`, `shortName?`, `color?`, `sortOrder?`, `status?` (`stable` / `beta` / `blocked`), `statusReason?`, `lastVerifiedAt?`, `legal?`. |
 | `baseUrl` | да | `https://…`; его хост обязан входить в `hosts`. |
 | `hosts` | да | Allowlist хостов. Запрос на хост вне списка отклоняется движком. |
-| `capabilities` | нет | `cards`, `transactions`, `cashback`, `cashbackSelection`, `cashbackHistory`; `transferBySbp` зарезервировано (переводы движок не исполняет). `accounts` подразумевается всегда. |
+| `capabilities` | нет | `cards`, `transactions`, `cashback`, `cashbackSelection`, `cashbackHistory`, `games`, `gameParticipation`, `gameClaim`; `transferBySbp` зарезервировано (переводы движок не исполняет). `accounts` подразумевается всегда. |
 | `const` | нет | Константы, доступные в выражениях как `$const.*`. |
 | `auth` | да | Граф авторизации: `start` + `steps`. |
 | `read` | нет | Коллекции `accounts`, `cards`, `transactions`. |
 | `check` | нет | Лёгкая проверка живости сессии. |
 | `refresh` | нет | Тихий рефреш сессии. |
 | `cashback` | нет | Программы кэшбэка и выбор категорий. |
+| `games` | нет | Барабаны/карусели/розыгрыши: поиск, приз, участие, получение (см. §7.1). |
 | `antibot` | нет | Антибот-челлендж до выдачи сессии (см. §5.8). |
 | `errors` | нет | Правила «ответ банка → `BankError.kind`». |
 
@@ -711,6 +712,83 @@ UI), `code` (выражение с кодом банка для логов), `re
 (`received | expected`), `amounts[{unit, unitLabel?, minor}]`. Единицы не
 складываются. Если банк не прислал месяц, спецификация его не придумывает:
 приложение оставляет сохранённую запись локально.
+
+## 7.1. Игры, барабаны и розыгрыши (необязательно)
+
+Секция `games` описывает барабаны/карусели/розыгрыши: что доступно, что уже
+выиграно и как участвовать или забрать приз.
+
+```json
+"games": {
+  "uniqueBy": "$.id",
+  "list": {
+    "request": { "method": "GET", "path": "/games" },
+    "items": "$.games[*]",
+    "map": {
+      "id": "str($.id)",
+      "kind": "$.type",
+      "title": "$.title",
+      "subtitle": "$.subtitle",
+      "imageUrl": "$.image",
+      "periodTo": "$.endDate"
+    }
+  },
+  "prize": {
+    "request": { "method": "GET", "path": "/games/prize", "query": { "id": "${$input.gameId}" } },
+    "single": true,
+    "optional": true,
+    "filter": "notEmpty($.prize.id)",
+    "map": {
+      "prizeId": "str($.prize.id)",
+      "prizeTitle": "$.prize.title",
+      "prizeValue": "$.prize.value",
+      "prizeStatus": "if($.canClaim,'pending','claimed')"
+    }
+  },
+  "participate": {
+    "request": { "method": "POST", "path": "/games/spin", "json": { "gameId": "${$input.gameId}" } },
+    "map": {
+      "status": "'done'",
+      "prizeTitle": "$.prize.title",
+      "prizeValue": "$.prize.value",
+      "prizeStatus": "if($.needClaim,'pending','claimed')",
+      "needsClaim": "$.needClaim"
+    }
+  },
+  "claim": {
+    "request": { "method": "POST", "path": "/games/claim", "json": { "gameId": "${$input.gameId}" } },
+    "map": {
+      "status": "if($.ok,'done','failed')",
+      "prizeTitle": "$.title",
+      "prizeStatus": "'claimed'",
+      "resultUrl": "$.deeplink"
+    }
+  }
+}
+```
+
+- `list` — обычное чтение (§5). Поля игры: `id`, `kind`
+  (`wheel | carousel | raffle | promo | other`), `title`, `subtitle?`,
+  `imageUrl?`, `partner?`, `periodFrom?`/`periodTo?`, `state`
+  (`available | participated | completed | upcoming | closed`),
+  `canParticipate?`, `canClaim?`, `prizes?` (возможные сектора/призы),
+  `extraAttempt?` (`cost?`, `label?`, `paid?`).
+- `games.uniqueBy` — дедупликация смапленных игр из разных источников.
+- `prize` — необязательное чтение результата **на каждую игру** с
+  `$input.gameId`; `optional: true` пропускает ошибку «ещё не крутили».
+  Заполняет `prize` (поля `prizeId`, `prizeTitle`, `prizePartner`,
+  `prizeValue`, `prizeDescription`, `prizeCode`, `prizeStatus`
+  `pending | claimed | expired | unknown`, `prizeValidUntil`,
+  `prizeTermsUrl`, `prizeResultUrl`).
+- `participate` — мутация участия, `claim` — отдельное получение приза.
+  `attempts` выбирает запрос по `when` (как в кэшбэке). `map` возвращает
+  `status` (`done | already | processing | failed`), `prize*`, `needsClaim`,
+  `message`, `resultUrl`, `extraAttempt*`.
+
+Capabilities: `games` (поиск и призы), `gameParticipation` (`participate`),
+`gameClaim` (`claim`). Приложение может показывать результат уже прокрученного
+барабана из `listGames()`, а участие запускать вручную или автоматически по
+галочке — с обязательным `claim`, если `needsClaim`.
 
 ## 8. Чего в спецификации быть не может
 

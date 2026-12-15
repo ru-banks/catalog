@@ -160,6 +160,22 @@
 Если банк не даёт кэшбэк или вы не разобрали его, просто не добавляйте секцию.
 Банк без кэшбэка принимается.
 
+### Игры, барабаны и розыгрыши
+
+`capabilities: ["games"]` + `games.list` (и `games.prize`) — поиск барабанов,
+каруселей, розыгрышей и показ уже полученного приза.
+`capabilities: ["gameParticipation"]` + `games.participate` — участие
+(крутить/вступить). `capabilities: ["gameClaim"]` + `games.claim` — отдельное
+получение/активация приза.
+
+Поля игры: `id`, `kind` (`wheel | carousel | raffle | promo | other`),
+`title`, `subtitle?`, `partner?`, `imageUrl?`, `periodFrom?`, `periodTo?`,
+`state`, `canParticipate?`, `canClaim?`, `prizes?`, `extraAttempt?`.
+Приз: `prizeId`, `prizeTitle`, `prizePartner`, `prizeValue`,
+`prizeDescription`, `prizeCode`, `prizeStatus` (`pending | claimed | expired |
+unknown`), `prizeValidUntil`, `prizeTermsUrl`, `prizeResultUrl`.
+Подробный формат и пример — `spec-v1.md`, §7.1.
+
 ### Переводы
 
 Язык спецификаций **пока не поддерживает переводы**: примитива для них нет, и
@@ -185,6 +201,9 @@
 | `cashback` | Экран программ кэшбэка. |
 | `cashbackSelection` | Возможность выбрать категории. |
 | `cashbackHistory` | Начислено/ожидается по месяцам в карточке банка. |
+| `games` | Экран игр/барабанов с призами. |
+| `gameParticipation` | Кнопка «Крутить»/участие. |
+| `gameClaim` | Кнопка «Забрать» приз. |
 | `transferBySbp` | Зарезервировано; движок переводы не исполняет. |
 
 `capabilities` должны соответствовать тому, что реально описано в секциях
