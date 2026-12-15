@@ -170,8 +170,10 @@
 
 Поля игры: `id`, `kind` (`wheel | carousel | raffle | promo | other`),
 `title`, `subtitle?`, `partner?`, `imageUrl?`, `icon?` (URL иконки мерчанта
-от банка либо иконка категории/механики), `periodFrom?`, `periodTo?`,
-`state`, `canParticipate?`, `canClaim?`, `prizes?`, `extraAttempt?`.
+от банка либо иконка категории/механики), `benefit?` (`label?`, `percent?`,
+`maxAmountMinor?`, `minSpendMinor?`, `currency?` — суммы в минорных единицах),
+`periodFrom?`, `periodTo?`, `state`, `canParticipate?`, `canClaim?`,
+`prizes?`, `extraAttempt?`.
 Приз: `prizeId`, `prizeTitle`, `prizePartner`, `prizeValue`,
 `prizeDescription`, `prizeCode`, `prizeStatus` (`pending | claimed | expired |
 unknown`), `prizeValidUntil`, `prizeTermsUrl`, `prizeResultUrl`.

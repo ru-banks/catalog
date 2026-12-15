@@ -731,6 +731,10 @@ UI), `code` (выражение с кодом банка для логов), `re
       "subtitle": "$.subtitle",
       "imageUrl": "$.image",
       "icon": "$.iconUrl",
+      "benefitLabel": "$.benefit.text",
+      "benefitPercent": "$.benefit.percent",
+      "benefitMaxAmountMinor": "$.benefit.maxAmountMinor",
+      "benefitMinSpendMinor": "$.benefit.minSpendMinor",
       "periodTo": "$.endDate"
     }
   },
@@ -743,6 +747,10 @@ UI), `code` (выражение с кодом банка для логов), `re
       "prizeId": "str($.prize.id)",
       "prizeTitle": "$.prize.title",
       "prizeValue": "$.prize.value",
+      "prizeBenefitLabel": "$.prize.benefit.text",
+      "prizeBenefitPercent": "$.prize.benefit.percent",
+      "prizeBenefitMaxAmountMinor": "$.prize.benefit.maxAmountMinor",
+      "prizeBenefitMinSpendMinor": "$.prize.benefit.minSpendMinor",
       "prizeStatus": "if($.canClaim,'pending','claimed')"
     }
   },
@@ -771,7 +779,9 @@ UI), `code` (выражение с кодом банка для логов), `re
 - `list` — обычное чтение (§5). Поля игры: `id`, `kind`
   (`wheel | carousel | raffle | promo | other`), `title`, `subtitle?`,
   `imageUrl?`, `icon?` (URL иконки мерчанта от банка или иконка
-  категории/механики), `partner?`, `periodFrom?`/`periodTo?`, `state`
+  категории/механики), `benefit?` (`label?`, `percent?`, `maxAmountMinor?`,
+  `minSpendMinor?`, `currency?` — суммы в минорных единицах), `partner?`,
+  `periodFrom?`/`periodTo?`, `state`
   (`available | participated | completed | upcoming | closed`),
   `canParticipate?`, `canClaim?`, `prizes?` (возможные сектора/призы),
   `extraAttempt?` (`cost?`, `label?`, `paid?`).
@@ -781,7 +791,12 @@ UI), `code` (выражение с кодом банка для логов), `re
   Заполняет `prize` (поля `prizeId`, `prizeTitle`, `prizePartner`,
   `prizeValue`, `prizeDescription`, `prizeCode`, `prizeStatus`
   `pending | claimed | expired | unknown`, `prizeValidUntil`,
-  `prizeTermsUrl`, `prizeResultUrl`).
+  `prizeTermsUrl`, `prizeResultUrl`). Структурированная выгода —
+  `benefit` у игры/приза/сектора: `label?`, `percent?`,
+  `maxAmountMinor?`, `minSpendMinor?`, `currency?` (суммы в минорных
+  единицах, по умолчанию рубли). В `map`: `benefitLabel`,
+  `benefitPercent`, `benefitMaxAmountMinor`, `benefitMinSpendMinor`,
+  `benefitCurrency`; у приза — `prizeBenefit…`.
 - `participate` — мутация участия, `claim` — отдельное получение приза.
   `attempts` выбирает запрос по `when` (как в кэшбэке). `map` возвращает
   `status` (`done | already | processing | failed`), `prize*`, `needsClaim`,
