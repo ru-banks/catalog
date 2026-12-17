@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-17T08:37:03.106Z",
+  "generatedAt": "2026-12-17T09:31:47.443Z",
   "banks": [
     {
       "id": "tbank",
@@ -339,11 +339,11 @@
         "sha256": "e02063aea0815d4c0f7e33e01ee983020711e408f75a1e3f76226ba5afa7847f"
       },
       "spec": {
-        "version": "1.8.0",
+        "version": "1.8.1",
         "minEngine": "0.4.11",
-        "url": "specs/yandexpay-1.8.0.ubx",
-        "sha256": "a8beb038dec671f21267ee67f9a11c46e28e473df5150f280158c9e0e29a8373",
-        "size": 40664,
+        "url": "specs/yandexpay-1.8.1.ubx",
+        "sha256": "24e9de61b90f205fb37c5cb0e24693f142af328eae1463134e5f94fce58783bf",
+        "size": 41844,
         "keyId": "spec-2026-11"
       }
     },
