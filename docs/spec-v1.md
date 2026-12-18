@@ -23,7 +23,7 @@
 | `meta` | да | `name`, `shortName?`, `color?`, `sortOrder?`, `status?` (`stable` / `beta` / `blocked`), `statusReason?`, `lastVerifiedAt?`, `legal?`. |
 | `baseUrl` | да | `https://…`; его хост обязан входить в `hosts`. |
 | `hosts` | да | Allowlist хостов. Запрос на хост вне списка отклоняется движком. |
-| `capabilities` | нет | `cards`, `transactions`, `cashback`, `cashbackSelection`, `cashbackHistory`, `games`, `gameParticipation`, `gameClaim`; `transferBySbp` зарезервировано (переводы движок не исполняет). `accounts` подразумевается всегда. |
+| `capabilities` | нет | `cards`, `transactions`, `cashback`, `cashbackSelection`, `cashbackHistory`, `games`, `gameParticipation`, `gameClaim`, `deposits`, `depositOpening`; `transferBySbp` зарезервировано (переводы движок не исполняет). `accounts` подразумевается всегда. |
 | `const` | нет | Константы, доступные в выражениях как `$const.*`. |
 | `auth` | да | Граф авторизации: `start` + `steps`. |
 | `read` | нет | Коллекции `accounts`, `cards`, `transactions`. |
@@ -31,6 +31,7 @@
 | `refresh` | нет | Тихий рефреш сессии. |
 | `cashback` | нет | Программы кэшбэка и выбор категорий. |
 | `games` | нет | Барабаны/карусели/розыгрыши: поиск, приз, участие, получение (см. §7.1). |
+| `deposits` | нет | Доступные к открытию вклады (`list`) и открытие вклада (`open`) (см. §7.2). |
 | `antibot` | нет | Антибот-челлендж до выдачи сессии (см. §5.8). |
 | `errors` | нет | Правила «ответ банка → `BankError.kind`». |
 
@@ -807,6 +808,115 @@ Capabilities: `games` (поиск и призы), `gameParticipation` (`particip
 барабана из `listGames()`, а участие запускать вручную или автоматически по
 галочке — с обязательным `claim`, если `needsClaim`.
 
+## 7.2. Вклады: каталог и открытие (необязательно)
+
+Секция `deposits` описывает витрину доступных к открытию вкладов (`list`) и
+открытие выбранного вклада (`open`). Уже открытые вклады приходят в
+`read.accounts` как счета типа `deposit`.
+
+```json
+"deposits": {
+  "list": {
+    "request": { "method": "GET", "path": "/deposits" },
+    "items": "$.conditions[*]",
+    "expand": {
+      "items": "$.deposits[*]",
+      "map": {
+        "id": "str($.id)",
+        "name": "$.name",
+        "currency": "currency($parent.currencyCode)",
+        "rate": "num($.totalRate)",
+        "durationDays": "num($.duration)",
+        "minAmount": "wireMoney($.minAmount)",
+        "maxAmount": "wireMoney($.maxAmount)",
+        "options": {
+          "items": "$.options[*]",
+          "map": { "id": "$.identifier", "name": "$.name", "available": "$.available" }
+        }
+      }
+    }
+  },
+  "open": {
+    "prepare": {
+      "request": { "method": "GET", "path": "/deposits" },
+      "items": "$.conditions[*]",
+      "expand": {
+        "items": "$.deposits[*]",
+        "filter": "eq(str($.id),str($input.offerId))",
+        "map": { "id": "str($.id)", "raw": "$" }
+      }
+    },
+    "preview": [
+      {
+        "request": { "method": "POST", "path": "/deposits/confirm",
+          "json": { "offer": "${$input.raw}", "amount": { "value": "${$input.amountMinor}" } } },
+        "extract": { "token": "$.token" },
+        "failWhen": { "path": "$.ok", "eq": false }
+      }
+    ],
+    "request": {
+      "method": "POST", "path": "/deposits/open",
+      "json": { "offerId": "${$input.raw.id}", "amount": { "value": "${$input.amountMinor}" },
+        "token": "${$input.token}", "fields": "${$input.fields}" }
+    },
+    "extract": { "reference": "$.reference" },
+    "confirmation": "if(eq($.auth,'NONE'),'none',if(eq($.auth,'SMS'),'sms','push'))",
+    "hint": "'Подтвердите открытие вклада'",
+    "codeLabel": "'Код из СМС'",
+    "confirm": {
+      "request": { "method": "POST", "path": "/deposits/confirm-code",
+        "json": { "code": "${digits($input.code)}", "reference": "${$input.reference}" } },
+      "result": "'done'"
+    },
+    "map": { "id": "$.reference", "status": "if(eq($.auth,'NONE'),'done','processing')" }
+  }
+}
+```
+
+### `list`
+
+Обычное чтение (§5). Движок отдаёт `DepositOfferInfo`:
+
+- `id`, `name`, `currency`;
+- `rate` — годовая ставка в процентах (итоговая; при наличии — `baseRate?`,
+  `addRate?`, `totalRate?`, `comparativeRate?`, `rateDescription?`);
+- `durationDays`, `periodCode?`, `depositType?`;
+- `minAmountMinor`, `maxAmountMinor?` (в `map` можно отдать число или
+  `wireMoney(...)` — движок возьмёт `minor`);
+- `description?`, `income?`, `promo?`, `bestOffer?`,
+  `prolongationAvailable?`, `isProlongation?`;
+- `options?` — `{id, name, description?, available}`;
+- `minBalance?`, `maxSum?` — `{title?, description?, deeplink?, optionId?}`.
+
+### `open`
+
+Вход `openDeposit(ctx, { offerId, amountMinor, currency?, fields? })`;
+`fields` по умолчанию `[]`.
+
+1. `prepare` (необязательно) — чтение выбранного предложения по `offerId`;
+   первый элемент подмешивается в `$input` (обычно `raw: '$'`). Пустой
+   результат — `unsupported`.
+2. `preview` — шаги `{ set?, request, extract?, failWhen? }` до мутации
+   (предпроверка/экран банка); `extract` попадает в `$input` и `payload`,
+   `failWhen` — ошибка `unavailable`.
+3. `request` или `attempts[]` — мутация открытия; после ответа `extract`
+   (например `reference`) и `map` (`id`, `status` `done | processing |
+   failed`, `message`, `resultUrl`).
+4. `confirmation` — выражение по ответу: `none | sms | push | unknown` (по
+   умолчанию `none`). `none` → `done`, остальные → `processing`; `sms` даёт
+   `needsCode: true`. `hint`, `codeLabel` — подписи экрана подтверждения.
+5. `confirm` — один шаг или массив подтверждения кодом (`confirmDepositOpening`),
+   `result` (`done | processing | failed`); `status` — необязательная проверка
+   статуса (`fetchDepositOpeningStatus`).
+
+`DepositOpeningResult`: `id?`, `status`, `confirmation?`, `needsCode?`,
+`hint?`, `codeLabel?`, `message?`, `resultUrl?`, `payload`.
+
+Capabilities: `deposits` (`list`), `depositOpening` (`open` и `confirm`).
+Открытие — явная мутация: движок не вызывает её автоматически. `push`/`AM`
+означает подтверждение в приложении банка; без него результат остаётся
+`processing`.
+
 ## 8. Чего в спецификации быть не может
 
 - JavaScript, `eval`, инъекции в WebView.
@@ -816,8 +926,9 @@ Capabilities: `games` (поиск и призы), `gameParticipation` (`particip
   смены локали и редизайна.
 - Разбор дерева SDUI-экрана: сначала ищем плоский или BFF-эндпоинт; если его
   нет — пишите в issue, нужен отдельный примитив.
-- Запись, кроме выбора категорий кэшбэка. Переводы, платежи, блокировка карт и
-  прочие операции с деньгами текущим языком спецификаций не поддерживаются.
+- Запись, кроме выбора категорий кэшбэка и открытия вклада (`deposits.open`).
+  Переводы, платежи, блокировка карт и прочие операции с деньгами текущим
+  языком спецификаций не поддерживаются.
 - Токены, cookie, номера счетов, PAN, ФИО и телефоны в примерах и
   доказательствах.
 
