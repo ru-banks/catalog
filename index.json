@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T09:10:29.198Z",
+  "generatedAt": "2026-12-21T12:07:12.343Z",
   "banks": [
     {
       "id": "tbank",
@@ -272,7 +272,7 @@
       "shortName": "Ozon",
       "color": "#005BFF",
       "status": "beta",
-      "statusNote": "5.1.1: после fastEntryV3 entrypoint-api может вернуть попап «Войдите через приложение» — спека выбирает ручной ввод (cancel → fastEntryV3 с useMWebLoginPopup:false → entrypoint-api → /otp-lite). 5.1.0: Ozon ID (UDM на sso.ozon.ru) — форма и экран OTP приходят inline `data-state`, `widgetStates` с `redirectUrl` дважды экранирован (Go &), вход проверен нативно (телефон → пуш Ozon Банка → checkOtp → 2fa-lite → /auth/redirect → loginV2 → biometricToken). 5.0.8/5.0.3–5.0.7 отозваны как отладочные; 5.0.2: добавлен хост id.ozon.ru; 5.0.1: повтор GET по Location; 5.0.0: нативный вход без WebView-экрана, антибот-челлендж в скрытом WebView (abt_data), продление refreshV2 и тихий fast entry (pinpad + login). 4.4.0: вклады; 4.3.x: кэшбэк и категории; 4.2.0: продление по требованию без сторожа.",
+      "statusNote": "5.1.2: антибот-челлендж sso.ozon.ru решается чистым JS в приложении (без WebView): фиксированный профиль Chrome, живое тело /abt/result и cookie abt_data (ADR-0099). 5.1.1: после fastEntryV3 entrypoint-api может вернуть попап «Войдите через приложение» — спека выбирает ручной ввод (cancel → fastEntryV3 с useMWebLoginPopup:false → entrypoint-api → /otp-lite). 5.1.0: Ozon ID (UDM на sso.ozon.ru) — форма и экран OTP приходят inline `data-state`, `widgetStates` с `redirectUrl` дважды экранирован (Go &), вход проверен нативно (телефон → пуш Ozon Банка → checkOtp → 2fa-lite → /auth/redirect → loginV2 → biometricToken). 5.0.8/5.0.3–5.0.7 отозваны как отладочные; 5.0.2: добавлен хост id.ozon.ru; 5.0.1: повтор GET по Location; 5.0.0: нативный вход без WebView-экрана, антибот-челлендж в скрытом WebView (abt_data), продление refreshV2 и тихий fast entry (pinpad + login). 4.4.0: вклады; 4.3.x: кэшбэк и категории; 4.2.0: продление по требованию без сторожа.",
       "capabilities": [
         "accounts",
         "cards",
@@ -293,11 +293,11 @@
         "sha256": "7ae88e7faf86370dcf93f15ebcf0f0305cc28b1467745e943b1f217f779133cc"
       },
       "spec": {
-        "version": "5.1.1",
+        "version": "5.1.2",
         "minEngine": "0.4.13",
-        "url": "specs/ozon-5.1.1.ubx",
-        "sha256": "50ae1f9c346e52f843f7c5808ba81eeee67bc6a09ac2da2508a7237298ee55af",
-        "size": 38640,
+        "url": "specs/ozon-5.1.2.ubx",
+        "sha256": "1f1087ba2d1e0746b407e1b610eedfc109c89b75db8407ef9514b9417ac5d42b",
+        "size": 38879,
         "keyId": "spec-2026-11"
       }
     },
