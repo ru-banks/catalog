@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T07:23:33.839Z",
+  "generatedAt": "2026-12-21T07:54:37.797Z",
   "banks": [
     {
       "id": "tbank",
@@ -31,7 +31,7 @@
         "version": "1.2.0",
         "minEngine": "0.4.12",
         "url": "specs/tbank-1.2.0.ubx",
-        "sha256": "ac173d68d1f605661ba1e121b91111abab6a187b03be67ee8ca4dc0f4f058fea",
+        "sha256": "e42d826aedd714a030f848dfd0d842c6216577233917cef8b78377a2dfcaf279",
         "size": 70558,
         "keyId": "spec-2026-11"
       }
@@ -65,7 +65,7 @@
         "version": "2.5.0",
         "minEngine": "0.4.12",
         "url": "specs/vtb-2.5.0.ubx",
-        "sha256": "8f4e91836e1ba3454bee87e69d6a8e67e358311d07da0019f4a97f59116e589a",
+        "sha256": "acc6d7c699319ceebbd332423c89bc6a6a3d212f136aa730d9033822772ece40",
         "size": 62131,
         "keyId": "spec-2026-11"
       }
@@ -103,7 +103,7 @@
         "version": "2.2.0",
         "minEngine": "0.4.12",
         "url": "specs/alfa-2.2.0.ubx",
-        "sha256": "d00508cbfbddb4b9bb23893e3f16aabe63e273b0c5aaeb101c8470140aed72ba",
+        "sha256": "546a1f67489f0993b76dff312544783126c4cd91535a5fb570bfdc3642ccaee2",
         "size": 61416,
         "keyId": "spec-2026-11"
       }
@@ -135,7 +135,7 @@
         "version": "2.5.1",
         "minEngine": "0.4.12",
         "url": "specs/mts-2.5.1.ubx",
-        "sha256": "79b39c884fa8f950db34963823f8aee63005ae8a4f13230a2e9ece3d7e29b9a0",
+        "sha256": "5a1a8472ef63055730b769879bb0502571d79e6478d382d8dccb81f7ee9cf00b",
         "size": 38701,
         "keyId": "spec-2026-11"
       }
@@ -169,7 +169,7 @@
         "version": "1.4.0",
         "minEngine": "0.4.12",
         "url": "specs/otp-1.4.0.ubx",
-        "sha256": "81d7a93dc2da04c4c0a9dd52aa96c2f14f9a48ded463ffd0736ba74bfc6f684a",
+        "sha256": "bdf279d7269b57e98f5fba7fd2181b0243966e7e8bc5b0f83e1e7094702cedfa",
         "size": 31229,
         "keyId": "spec-2026-11"
       }
@@ -200,7 +200,7 @@
         "version": "1.1.0",
         "minEngine": "0.4.12",
         "url": "specs/freedom-1.1.0.ubx",
-        "sha256": "79168568fccbd59e6467b0763652f51cae6df54b0cc6b041c6fa4005ab5a1891",
+        "sha256": "d7026becdf0f6faf631143ba3e519ce8da66ebecd0c71dd43fd3c1d39c7d6fd9",
         "size": 11635,
         "keyId": "spec-2026-11"
       }
@@ -227,7 +227,7 @@
         "version": "0.3.0",
         "minEngine": "0.4.12",
         "url": "specs/finuslugi-0.3.0.ubx",
-        "sha256": "5f20bb6ee2d7151e039cef35307d16815833a37ddd46d4ad1c6702365a3b72c5",
+        "sha256": "d5552878f684fb335a44defd8ec908f667e47bb8d6fc2a68256ad595787c0ad9",
         "size": 14418,
         "keyId": "spec-2026-11"
       }
@@ -261,7 +261,7 @@
         "version": "2.5.0",
         "minEngine": "0.4.12",
         "url": "specs/domrf-2.5.0.ubx",
-        "sha256": "341069330c9e478fc30948a602ead5539b7938824d0fe5cb464cae97bb4d60ed",
+        "sha256": "176d54976475fa19f48bc41b681ac8829869a89a24eba0ede00fda7c7402d274",
         "size": 32381,
         "keyId": "spec-2026-11"
       }
@@ -272,7 +272,7 @@
       "shortName": "Ozon",
       "color": "#005BFF",
       "status": "beta",
-      "statusNote": "5.0.2: Ozon ID редиректит на id.ozon.ru — хост добавлен, цепочка редиректов до 3 шагов. 5.0.1: редиректы 302/307 на страницах Ozon ID (/otp-lite, success, 2fa) повторяются по Location — транспорт не следует редиректам. 5.0.0: нативный вход без WebView-экрана — Ozon ID (телефон, пуш-код) через sso API, антибот-челлендж в скрытом WebView (abt_data), код-пароль bank loginV2, сразу создаётся biometricToken; продление refreshV2, затем тихий fast entry (pinpad + login). 4.4.0: вклады — каталог и открытие через BFF; 4.3.x: кэшбэк и категории; 4.2.0: продление по требованию без сторожа.",
+      "statusNote": "5.0.7: чистая версия без отладочных шагов (5.0.3–5.0.6 были диагностикой в каталоге и отозваны); 5.0.2: Ozon ID редиректит на id.ozon.ru — хост добавлен, цепочка редиректов до 3 шагов. 5.0.1: редиректы 302/307 на страницах Ozon ID (/otp-lite, success, 2fa) повторяются по Location — транспорт не следует редиректам. 5.0.0: нативный вход без WebView-экрана — Ozon ID (телефон, пуш-код) через sso API, антибот-челлендж в скрытом WebView (abt_data), код-пароль bank loginV2, сразу создаётся biometricToken; продление refreshV2, затем тихий fast entry (pinpad + login). 4.4.0: вклады — каталог и открытие через BFF; 4.3.x: кэшбэк и категории; 4.2.0: продление по требованию без сторожа.",
       "capabilities": [
         "accounts",
         "cards",
@@ -293,11 +293,11 @@
         "sha256": "7ae88e7faf86370dcf93f15ebcf0f0305cc28b1467745e943b1f217f779133cc"
       },
       "spec": {
-        "version": "5.0.6",
+        "version": "5.0.7",
         "minEngine": "0.4.13",
-        "url": "specs/ozon-5.0.6.ubx",
-        "sha256": "efa73a82f20fd808d149154225207a8fd73c9151c87a238cac7f55f131e1d838",
-        "size": 37992,
+        "url": "specs/ozon-5.0.7.ubx",
+        "sha256": "f167118f80f0160e40829aadb1c935efb8b8a823c679842b39c4f635e983a4aa",
+        "size": 37757,
         "keyId": "spec-2026-11"
       }
     },
@@ -328,7 +328,7 @@
         "version": "3.0.0",
         "minEngine": "0.4.7",
         "url": "specs/sber-3.0.0.ubx",
-        "sha256": "f3c5e7ce58b17bc2a9d14f1620ef5df6228fafe2c23e4017d8fbd32e2281cb79",
+        "sha256": "928733a78c3530d96e0d205749057bc6941100022a11f8a6754ce07ac4f1fccf",
         "size": 26496,
         "keyId": "spec-2026-11"
       }
@@ -360,7 +360,7 @@
         "version": "1.8.1",
         "minEngine": "0.4.11",
         "url": "specs/yandexpay-1.8.1.ubx",
-        "sha256": "69885754a6339b736937df55056ca7345235225be0af98f65d4af52afd073387",
+        "sha256": "90dfc9d0228291ffa2a220f5a2d1f44297c4f01da99584534f42a0513b6bbe4d",
         "size": 41844,
         "keyId": "spec-2026-11"
       }
@@ -391,7 +391,7 @@
         "version": "1.2.0",
         "minEngine": "0.4.12",
         "url": "specs/cifra-1.2.0.ubx",
-        "sha256": "f22d64f9179db651bc719fb0d0c6121723884ddd60ad1ffad67d107b20665cda",
+        "sha256": "99034c055004a9ef946a1d59478e38b61573458041ada2cb20f2943a85d8041a",
         "size": 24834,
         "keyId": "spec-2026-11"
       }
