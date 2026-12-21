@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T08:17:25.061Z",
+  "generatedAt": "2026-12-21T08:54:40.504Z",
   "banks": [
     {
       "id": "tbank",
@@ -272,7 +272,7 @@
       "shortName": "Ozon",
       "color": "#005BFF",
       "status": "beta",
-      "statusNote": "5.0.7: чистая версия без отладочных шагов (5.0.3–5.0.6 были диагностикой в каталоге и отозваны); 5.0.2: Ozon ID редиректит на id.ozon.ru — хост добавлен, цепочка редиректов до 3 шагов. 5.0.1: редиректы 302/307 на страницах Ozon ID (/otp-lite, success, 2fa) повторяются по Location — транспорт не следует редиректам. 5.0.0: нативный вход без WebView-экрана — Ozon ID (телефон, пуш-код) через sso API, антибот-челлендж в скрытом WebView (abt_data), код-пароль bank loginV2, сразу создаётся biometricToken; продление refreshV2, затем тихий fast entry (pinpad + login). 4.4.0: вклады — каталог и открытие через BFF; 4.3.x: кэшбэк и категории; 4.2.0: продление по требованию без сторожа.",
+      "statusNote": "5.1.0: Ozon ID (UDM на sso.ozon.ru) — форма и экран OTP приходят inline `data-state`, `widgetStates` с `redirectUrl` дважды экранирован; вход проверен нативно (телефон → пуш Ozon Банка → checkOtp → 2fa-lite → /auth/redirect → loginV2 → biometricToken). 5.0.8/5.0.3–5.0.7 отозваны как отладочные; 5.0.2: добавлен хост id.ozon.ru; 5.0.1: повтор GET по Location; 5.0.0: нативный вход без WebView-экрана, антибот-челлендж в скрытом WebView (abt_data), продление refreshV2 и тихий fast entry (pinpad + login). 4.4.0: вклады; 4.3.x: кэшбэк и категории; 4.2.0: продление по требованию без сторожа.",
       "capabilities": [
         "accounts",
         "cards",
@@ -293,11 +293,11 @@
         "sha256": "7ae88e7faf86370dcf93f15ebcf0f0305cc28b1467745e943b1f217f779133cc"
       },
       "spec": {
-        "version": "5.0.8",
+        "version": "5.1.0",
         "minEngine": "0.4.13",
-        "url": "specs/ozon-5.0.8.ubx",
-        "sha256": "12140787fee8e2f363de445e356874eb65367053b1f7dc564becabb62bd3587e",
-        "size": 38561,
+        "url": "specs/ozon-5.1.0.ubx",
+        "sha256": "e9e618830f86712f96bb042ec90b0a8d7813cfb43aa1c15a25e9be8595f9227a",
+        "size": 36301,
         "keyId": "spec-2026-11"
       }
     },
